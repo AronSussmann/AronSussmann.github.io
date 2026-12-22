@@ -1,0 +1,67 @@
+.poster details > summary {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  list-style:none;
+  color:#fff9df;
+  font:800 clamp(17px,1.4vw,22px)/1.2 Degular,Arial,sans-serif;
+  padding:17px 0;
+  text-decoration:none;
+}
+.poster summary::-webkit-details-marker {display:none}
+.poster details > summary::before {
+  content:"";
+  width:9px;
+  height:9px;
+  margin:0 4px;
+  border:solid #ffce00;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg) translate(-2px,-2px);
+}
+.poster details[open] > summary::before {transform:rotate(225deg) translate(-2px,-2px)}
+.poster details > summary:hover {color:#ffce00}
+.poster details :focus-visible {outline:2px solid #ffce00;outline-offset:2px}
+.poster details .bar-list {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:0;
+  list-style:none;
+  margin:0 0 16px;
+  padding:0;
+  border-block:1px solid #ffffff45;
+  background:transparent;
+  color:#fff9df;
+  text-shadow:0 1px 5px #000;
+}
+.poster details .bar-list li {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:4px;
+  margin:14px 0;
+  padding:3px 0 3px 2vw;
+  border:0;
+  border-left:1px solid #ffffff45;
+  background:transparent;
+  transform:none;
+  font:800 clamp(16px,1.4vw,24px)/1.15 Degular,Arial,sans-serif;
+}
+.poster details .bar-list li:first-child {padding-left:0;border:none}
+.poster .bar-list li span:first-child {text-transform:uppercase;letter-spacing:.025em}
+.poster .bar-list li span:last-child {color:#ffce00;font-variant-numeric:tabular-nums}
+.poster details .bar-list li[role=button]:is(:hover,:focus-visible,.is-bar-highlighted) {color:#ffce00}
+.poster details .bar-list li.is-bar-highlighted span:first-child {text-decoration:underline;text-underline-offset:4px}
+.poster details .bar-list.has-bar-highlight li:not(.is-bar-highlighted) {opacity:.78}
+@media(max-width:800px){
+  .poster details .bar-list {grid-template-columns:1fr}
+  .poster details .bar-list li {
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    margin:0;
+    padding:14px 0;
+    border:none;
+    border-top:1px solid #ffffff26;
+  }
+}

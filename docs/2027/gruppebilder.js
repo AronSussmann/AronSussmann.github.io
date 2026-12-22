@@ -1,0 +1,24 @@
+(() => {
+  const img = document.querySelector('.group-photo img[data-tull]');
+  if (!img || !img.dataset.tull) return;
+  const open = document.createElement('button');
+  open.className = 'show-fun';
+  open.type = 'button';
+  img.replaceWith(open);
+  open.append(img);
+  open.setAttribute('aria-haspopup', 'dialog');
+  const dialog = document.createElement('dialog');
+  dialog.className = 'fun-dialog';
+  dialog.setAttribute('aria-label', 'Tullebilde av ' + document.querySelector('h1').textContent);
+  const photo = new Image();
+  photo.alt = dialog.getAttribute('aria-label');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Lukk');
+  close.textContent = '×';
+  dialog.append(photo, close);
+  document.body.append(dialog);
+  open.onclick = () => { photo.src = img.dataset.tull; dialog.showModal(); };
+  close.onclick = () => dialog.close();
+  dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+})();

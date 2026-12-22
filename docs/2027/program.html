@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Program for UKA på Blindern 2027 — 26. januar til 6. februar 2027 med revy, konserter og åpningstider for alle fem barene."
+    />
+    <meta name="theme-color" content="#FFCE00" />
+    <meta name="color-scheme" content="dark" />
+    <title>Program · UKA på Blindern 2027</title>
+    <link rel="icon" type="image/png" href="/2027/logo.png" />
+    <link rel="stylesheet" href="/2027/styles.css?v=festival" />
+    <link rel="stylesheet" href="/2027/festival.css">
+    <link rel="stylesheet" href="plakat.css?v=wide">
+  <link rel="stylesheet" href="bartider.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#hovedinnhold">Hopp til hovedinnhold</a>
+    <div class="page-transition" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="header-brand" href="/2027/" aria-label="UKA på Blindern 2027 – Forside">
+        <img src="/2027/uka-logo-gul-rod.png" alt="UKA på Blindern" />
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Hovednavigasjon">
+        <a class="is-active" href="/2027/program.html" aria-current="page">Program</a>
+        <a href="/2027/revyen.html">Revyen</a>
+        <a href="/2027/ukestyregruppene.html">Ukestyret</a>
+        <a href="/2027/artister.html">Artister</a>
+        <a href="/2027/leger-uten-grenser.html">Leger Uten Grenser</a>
+        <a href="/2027/kontakt.html">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-ticket-btn" href="/2027/billetter.html">Billetter</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Åpne meny"
+        >
+          <span class="menu-icon"><span></span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="hovedinnhold">
+      <section class="page-banner">
+        <div class="page-banner-row">
+          <div>
+            <p class="eyebrow">26. januar – 6. februar 2027</p>
+            <h1>Program</h1>
+          </div>
+          </div>
+      </section>
+
+      <section class="section program-section">
+        <div class="planner"><button id="all-days">Alle dager</button><select aria-label="Velg dato" hidden id="date-select"><option value="">Alle datoer</option></select>
+        <button id="filters" aria-expanded="false" aria-controls="controls">Filtrer +</button></div>
+        <div class="program-controls" id="controls">
+          <div class="program-controls-top">
+            <div class="program-filters" role="group" aria-label="Filtrer program etter uke">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+                Alle dager (9)
+              </button>
+              <button type="button" class="filter-btn" data-filter="uke1" aria-pressed="false">
+                Uke 1 (26.–30. jan)
+              </button>
+              <button type="button" class="filter-btn" data-filter="uke2" aria-pressed="false">
+                Uke 2 (3.–6. feb)
+              </button>
+            </div>
+
+            <div class="program-search-wrap">
+              <input
+                type="search"
+                class="program-search"
+                data-program-search
+                placeholder="Søk dag, artist, revy eller bar …"
+                aria-label="Søk i programmet"
+              />
+              <button type="button" class="program-reset-btn" data-program-reset>
+                Nullstill
+              </button>
+            </div>
+          </div>
+
+          <div class="program-subfilters" role="group" aria-label="Filtrer etter type arrangement">
+            <span class="program-filter-label">Type:</span>
+            <button type="button" class="filter-btn filter-btn--sm" data-type-filter="all" aria-pressed="true">
+              Alle
+            </button>
+            <button type="button" class="filter-btn filter-btn--sm" data-type-filter="revy" aria-pressed="false">
+              Revy
+            </button>
+            <button type="button" class="filter-btn filter-btn--sm" data-type-filter="konsert" aria-pressed="false">
+              Konsert
+            </button>
+            <button type="button" class="filter-btn filter-btn--sm" data-type-filter="veldedighet" aria-pressed="false">
+              Veldedighet
+            </button>
+          </div>
+
+          <div class="program-subfilters" role="group" aria-label="Filtrer og uthev bar">
+            <span class="program-filter-label">Bar:</span>
+            <button type="button" class="filter-btn filter-btn--sm" data-bar-filter="all" aria-pressed="true">
+              Alle barer
+            </button>
+            <button type="button" class="filter-btn filter-btn--sm" data-bar-filter="Revybar" aria-pressed="false">
+              Revybar
+            </button>
+            <button type="button" class="filter-btn filter-btn--sm" data-bar-filter="Galleriet" aria-pressed="false">
+              Galleriet
+            </button>
+            <button type="button" class="filter-btn filter-btn--sm" data-bar-filter="Billa" aria-pressed="false">
+              Billa
+            </button>
+            <button type="button" class="filter-btn filter-btn--sm" data-bar-filter="ULKA" aria-pressed="false">
+              ULKA
+            </button>
+            <button type="button" class="filter-btn filter-btn--sm" data-bar-filter="Spektrum bar" aria-pressed="false">
+              Spektrum bar
+            </button>
+          </div>
+
+          <div class="program-meta-bar">
+            <span data-program-count aria-live="polite">Viser 9 av 9 dager</span>
+          </div>
+        </div>
+
+        <div class="poster-dates" role="group" aria-label="Velg dato"></div>
+        <div class="program-days">
+          <article class="program-day-card poster" data-week="uke1" id="dag-26" data-date="2027-01-26" style="--photo:url(stigespillet-stige.webp)">
+            <div class="day-date-col">
+              <div class="day-badges-row">
+                <span class="day-week-badge">Uke 1</span>
+                <span class="day-live-badge" hidden>I dag</span>
+              </div>
+              <h2>Tirsdag 26. januar</h2>
+              <p class="day-subtitle">Generalprøve</p>
+            </div>
+            <div class="day-events-col">
+              <h3>Revy &amp; Konsert</h3>
+              <ul class="event-list">
+                <li><strong>Revy</strong><span class="event-time">18:00</span></li>
+              </ul>
+            </div>
+            <div class="day-bars-col">
+              <h3>Åpningstider barer</h3>
+              <ul class="bar-list">
+                <li><span>Revybar</span><span>17:30–19:30</span></li>
+                <li><span>Galleriet</span><span>17:30</span></li>
+                <li><span>Billa</span><span>19:30</span></li>
+                <li><span>ULKA</span><span>19:30</span></li>
+                <li><span>Spektrum bar</span><span>19:30</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-day-card poster" data-week="uke1" id="dag-27" data-date="2027-01-27" style="--photo:url(stigespillet-loft.webp)">
+            <div class="day-date-col">
+              <div class="day-badges-row">
+                <span class="day-week-badge">Uke 1</span>
+                <span class="day-live-badge" hidden>I dag</span>
+              </div>
+              <h2>Onsdag 27. januar</h2>
+              <p class="day-subtitle">Beboerpremiere</p>
+            </div>
+            <div class="day-events-col">
+              <h3>Revy &amp; Konsert</h3>
+              <ul class="event-list">
+                <li><strong>Revy</strong><span class="event-time">18:00</span></li>
+              </ul>
+            </div>
+            <div class="day-bars-col">
+              <h3>Åpningstider barer</h3>
+              <ul class="bar-list">
+                <li><span>Revybar</span><span>17:30</span></li>
+                <li><span>Galleriet</span><span>17:30–19:30</span></li>
+                <li><span>Billa</span><span>19:30</span></li>
+                <li><span>ULKA</span><span>19:30</span></li>
+                <li><span>Spektrum bar</span><span>19:30</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-day-card poster" data-week="uke1" id="dag-28" data-date="2027-01-28" style="--photo:url(stigespillet-plakat.webp)">
+            <div class="day-date-col">
+              <div class="day-badges-row">
+                <span class="day-week-badge">Uke 1</span>
+                <span class="day-live-badge" hidden>I dag</span>
+              </div>
+              <h2>Torsdag 28. januar</h2>
+              <p class="day-subtitle">Urpremiere</p>
+            </div>
+            <div class="day-events-col">
+              <h3>Revy &amp; Konsert</h3>
+              <ul class="event-list">
+                <li><strong>Revy</strong><span class="event-time">19:00</span></li>
+              </ul>
+            </div>
+            <div class="day-bars-col">
+              <h3>Åpningstider barer</h3>
+              <ul class="bar-list">
+                <li><span>Revybar</span><span>18:30–20:30</span></li>
+                <li><span>Galleriet</span><span>18:30</span></li>
+                <li><span>Billa</span><span>20:30</span></li>
+                <li><span>ULKA</span><span>20:30</span></li>
+                <li><span>Spektrum bar</span><span>20:30</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-day-card poster" data-week="uke1" id="dag-29" data-date="2027-01-29" style="--photo:url(promo-2023/utescene.jpg)">
+            <div class="day-date-col">
+              <div class="day-badges-row">
+                <span class="day-week-badge">Uke 1</span>
+                <span class="day-live-badge" hidden>I dag</span>
+              </div>
+              <h2>Fredag 29. januar</h2>
+              <p class="day-subtitle">Studentpremiere &amp; Pub til Pub</p>
+            </div>
+            <div class="day-events-col">
+              <h3>Revy &amp; Konsert</h3>
+              <ul class="event-list">
+                <li><strong>Revy</strong><span class="event-time">18:00</span><a class="buy-event" href="https://ukapablindern.ticketco.events/no/nb/e/studentpremiere_og_pub_til_pub" aria-label="Kjøp billett – Revy 29. jan. kl. 18:00">Billetter ↗</a></li>
+                <li><strong>Veldedighetskonsert</strong><span class="event-time">20:30</span></li>
+              </ul>
+            </div>
+            <div class="day-bars-col">
+              <h3>Åpningstider barer</h3>
+              <ul class="bar-list">
+                <li><span>Revybar</span><span>17:30–19:30</span></li>
+                <li><span>Galleriet</span><span>17:30</span></li>
+                <li><span>Billa</span><span>17:00</span></li>
+                <li><span>ULKA</span><span>17:00</span></li>
+                <li><span>Spektrum bar</span><span>17:00</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-day-card poster" data-week="uke1" id="dag-30" data-date="2027-01-30" style="--photo:url(promo-2023/bar.jpg)">
+            <div class="day-date-col">
+              <div class="day-badges-row">
+                <span class="day-week-badge">Uke 1</span>
+                <span class="day-live-badge" hidden>I dag</span>
+              </div>
+              <h2>Lørdag 30. januar</h2>
+              <p class="day-subtitle">GB-aften</p>
+            </div>
+            <div class="day-events-col">
+              <h3>Revy &amp; Konsert</h3>
+              <ul class="event-list">
+                <li><strong>Revy</strong><span class="event-time">17:00</span><a class="buy-event" href="https://ukapablindern.ticketco.events/no/nb/e/revy" aria-label="Kjøp billett – Revy 30. jan. kl. 17:00">Billetter ↗</a></li>
+                <li><strong>Revy</strong><span class="event-time">20:00</span><a class="buy-event" href="https://ukapablindern.ticketco.events/no/nb/e/blindernrevyen_navn_paa_revy_2100" aria-label="Kjøp billett – Revy 30. jan. kl. 20:00">Billetter ↗</a></li>
+                <li>
+                  <div>
+                    <strong>Konsert</strong>
+                    <span class="event-tbd">(endelig tidspunkt avklares)</span>
+                  </div>
+                  <span class="event-time">22:30 / 22:45</span>
+                </li>
+              </ul>
+            </div>
+            <div class="day-bars-col">
+              <h3>Åpningstider barer</h3>
+              <ul class="bar-list">
+                <li><span>Revybar</span><span>16:30–21:30</span></li>
+                <li><span>Galleriet</span><span>16:30</span></li>
+                <li><span>Billa</span><span>18:30</span></li>
+                <li><span>ULKA</span><span>18:30</span></li>
+                <li><span>Spektrum bar</span><span>18:30</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-day-card poster" data-week="uke2" id="dag-03" data-date="2027-02-03" style="--photo:url(promo-2023/koraften.jpeg)">
+            <div class="day-date-col">
+              <div class="day-badges-row">
+                <span class="day-week-badge">Uke 2</span>
+                <span class="day-live-badge" hidden>I dag</span>
+              </div>
+              <h2>Onsdag 3. februar</h2>
+              <p class="day-subtitle">Koraften</p>
+            </div>
+            <div class="day-events-col">
+              <h3>Revy &amp; Konsert</h3>
+              <ul class="event-list">
+                <li><strong>Revy / matiné</strong><span class="event-time">17:00</span></li>
+              </ul>
+            </div>
+            <div class="day-bars-col">
+              <h3>Åpningstider barer</h3>
+              <ul class="bar-list">
+                <li><span>Revybar</span><span>16:30–18:30</span></li>
+                <li><span>Galleriet</span><span>16:30</span></li>
+                <li><span>Billa</span><span>18:30</span></li>
+                <li><span>ULKA</span><span>18:30</span></li>
+                <li><span>Spektrum bar</span><span>18:30</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-day-card poster" data-week="uke2" id="dag-04" data-date="2027-02-04" style="--photo:url(promo-2023/operakveld.jpeg)">
+            <div class="day-date-col">
+              <div class="day-badges-row">
+                <span class="day-week-badge">Uke 2</span>
+                <span class="day-live-badge" hidden>I dag</span>
+              </div>
+              <h2>Torsdag 4. februar</h2>
+              <p class="day-subtitle">Temakveld: Opera</p>
+            </div>
+            <div class="day-events-col">
+              <h3>Revy &amp; Konsert</h3>
+              <ul class="event-list">
+                <li><strong>Revy</strong><span class="event-time">18:00</span></li>
+                <li><strong>Opera</strong><span class="event-time">20:30</span></li>
+                <li><strong>Veldedighetskonsert</strong><span class="event-time">22:00</span></li>
+              </ul>
+            </div>
+            <div class="day-bars-col">
+              <h3>Åpningstider barer</h3>
+              <ul class="bar-list">
+                <li><span>Revybar</span><span>17:30–19:30</span></li>
+                <li><span>Galleriet</span><span>17:30</span></li>
+                <li><span>Billa</span><span>19:30</span></li>
+                <li><span>ULKA</span><span>19:30</span></li>
+                <li><span>Spektrum bar</span><span>19:30</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-day-card poster duo" data-week="uke2" id="dag-05" data-date="2027-02-05" style="--photo:url(artister/circuz.jpg);--second:url(artister/metropolen.jpg)">
+            <div class="day-date-col">
+              <div class="day-badges-row">
+                <span class="day-week-badge">Uke 2</span>
+                <span class="day-live-badge" hidden>I dag</span>
+              </div>
+              <h2>Fredag 5. februar</h2>
+              <p class="day-subtitle">Festivaldag 1</p>
+            </div>
+            <div class="day-events-col">
+              <h3>Revy &amp; Konsert</h3>
+              <ul class="event-list">
+                <li><strong>Revy</strong><span class="event-time">18:00</span><a class="buy-event" href="https://ukapablindern.ticketco.events/no/nb/e/blindernrevyen_navn_paa_revy_1800_festival_dag_1" aria-label="Kjøp billett – Revy 5. feb. kl. 18:00">Billetter ↗</a></li>
+                <li><strong><a href="artister.html#circuz">Cir.Cuz ↗</a></strong><span class="event-time">21:00</span><a class="buy-event" href="https://ukapablindern.ticketco.events/no/nb/e/festivaldag1" aria-label="Kjøp billett – Fredag 5. februar – festivalpass">Billetter ↗</a></li>
+                <li><strong><a href="artister.html#metropolen">Metropolen ↗</a></strong><span class="event-time">22:30</span><a class="buy-event" href="https://ukapablindern.ticketco.events/no/nb/e/festivaldag1" aria-label="Kjøp billett – Fredag 5. februar – festivalpass">Billetter ↗</a></li>
+              </ul>
+            </div>
+            <div class="day-bars-col">
+              <h3>Åpningstider barer</h3>
+              <ul class="bar-list">
+                <li><span>Revybar</span><span>17:30–19:30</span></li>
+                <li><span>Galleriet</span><span>17:30</span></li>
+                <li><span>Billa</span><span>19:30</span></li>
+                <li><span>ULKA</span><span>19:30</span></li>
+                <li><span>Spektrum bar</span><span>19:30</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-day-card poster duo" data-week="uke2" id="dag-06" data-date="2027-02-06" style="--photo:url(artister/hjorterud-alle.jpg);--second:url(artister/avgvstvs.jpg)">
+            <div class="day-date-col">
+              <div class="day-badges-row">
+                <span class="day-week-badge">Uke 2</span>
+                <span class="day-live-badge" hidden>I dag</span>
+              </div>
+              <h2>Lørdag 6. februar</h2>
+              <p class="day-subtitle">Festivaldag 2</p>
+            </div>
+            <div class="day-events-col">
+              <h3>Revy &amp; Konsert</h3>
+              <ul class="event-list">
+                <li><strong>Revy</strong><span class="event-time">18:00</span><a class="buy-event" href="https://ukapablindern.ticketco.events/no/nb/e/blindernrevyen_navn_paa_revy_1800_festival_dag_2" aria-label="Kjøp billett – Revy 6. feb. kl. 18:00">Billetter ↗</a></li>
+                <li><strong><a href="artister.html#hjorterud-alle">HJORTERUD ALLÉ ↗</a></strong><span class="event-time">21:00</span><a class="buy-event" href="https://ukapablindern.ticketco.events/no/nb/e/festivaldag2" aria-label="Kjøp billett – Lørdag 6. februar – festivalpass">Billetter ↗</a></li>
+                <li><strong><a href="artister.html#avgvstvs">AVGVSTVS ↗</a></strong><span class="event-time">22:30</span><a class="buy-event" href="https://ukapablindern.ticketco.events/no/nb/e/festivaldag2" aria-label="Kjøp billett – Lørdag 6. februar – festivalpass">Billetter ↗</a></li>
+              </ul>
+            </div>
+            <div class="day-bars-col">
+              <h3>Åpningstider barer</h3>
+              <ul class="bar-list">
+                <li><span>Revybar</span><span>17:30–19:30</span></li>
+                <li><span>Galleriet</span><span>17:30</span></li>
+                <li><span>Billa</span><span>19:30</span></li>
+                <li><span>ULKA</span><span>19:30</span></li>
+                <li><span>Spektrum bar</span><span>19:30</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="program-empty" data-program-empty hidden>
+          <p>Ingen programdager passer med valgte filtre.</p>
+          <button type="button" class="button button-dark" data-program-reset>
+            Vis hele programmet
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="footer-brand" href="/2027/" aria-label="UKA på Blindern 2027">
+            <img src="/2027/uka-logo-gul-rod.png" alt="UKA på Blindern" />
+          </a>
+        </div>
+        <div class="footer-col">
+          <h3>Kontakt</h3>
+          <div class="footer-links">
+            <a href="mailto:kontakt@blindernuka.no">kontakt@blindernuka.no</a>
+            <a href="/2027/kontakt.html">Kontaktside</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Sosiale medier</h3>
+          <div class="footer-links">
+            <a href="https://www.instagram.com/blindernuka/" target="_blank" rel="noreferrer">◎ Instagram</a>
+            <a href="https://www.facebook.com/blindernuka" target="_blank" rel="noreferrer">ⓕ Facebook</a>
+            <a href="https://www.tiktok.com/@blindernuka" target="_blank" rel="noreferrer">♫ TikTok</a>
+          </div>
+        </div>
+      </div>
+      <section class="footer-sponsors" id="sponsorer" aria-labelledby="footer-sponsors-title">
+        <h2 id="footer-sponsors-title">Med støtte fra</h2>
+        <ul class="footer-sponsors-strip">
+          <li class="footer-sponsor--main">
+            <img src="/2027/sponsorer/tekna.svg" alt="Tekna" loading="lazy" decoding="async" />
+            <span>Hovedsponsor</span>
+          </li>
+          <li class="footer-sponsor--oslo">
+            <img src="/2027/sponsorer/oslo-kommune.svg" alt="Oslo kommune" loading="lazy" decoding="async" />
+          </li>
+          <li>
+            <img src="/2027/sponsorer/leger-uten-grenser.svg" alt="Leger Uten Grenser" loading="lazy" decoding="async" />
+          </li>
+          <li class="footer-sponsor--frifond">
+            <img src="/2027/sponsorer/frifond.png" alt="Frifond" loading="lazy" decoding="async" />
+          </li>
+          <li class="footer-sponsor--kulturstyret">
+            <img src="/2027/sponsorer/kulturstyret.png" alt="Velferdstingets Kulturstyre" loading="lazy" decoding="async" />
+          </li>
+          <li>
+            <img src="/2027/sponsorer/kulturdirektoratet.svg" alt="Kulturdirektoratet" loading="lazy" decoding="async" />
+          </li>
+        </ul>
+      </section>
+      <div class="footer-bottom">
+        <span>UKA på Blindern 2027</span>
+        <span>Nettside laget av Webmaster Aron Süssmann</span>
+      </div>
+    </footer>
+
+    <script src="/2027/app.js?v=plakat"></script>
+  </body>
+</html>

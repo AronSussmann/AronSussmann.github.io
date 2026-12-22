@@ -494,7 +494,7 @@
         hasRevy: /revy/.test(eventsText),
         hasKonsert: /konsert|cir\.cuz|metropolen|hjorterud|avgvstvs|opera/.test(eventsText),
         hasCharity: /veldedighetskonsert/.test(eventsText),
-        searchText: (card.textContent || "").toLowerCase().replace(/\s+/g, " ").trim(),
+        searchText: ((/revy/.test(eventsText) ? "Stigespillet " : "") + card.textContent).toLowerCase().replace(/\s+/g, " ").trim(),
         barList: card.querySelector(".bar-list"),
         barEntries,
       };
@@ -514,6 +514,7 @@
       const bars = card.querySelector(".day-bars-col");
       const details = document.createElement("details");
       details.innerHTML = "<summary>Barenes åpningstider</summary>";
+      details.open = true;
       details.append(meta.barList);
       bars.replaceChildren(details);
       meta.rows = Array.from(card.querySelectorAll(".event-list li"));
@@ -555,11 +556,14 @@
       markToday();
     }
     dates.onchange = () => {
+      state.type = "all";
+      state.query = "";
+      if (searchInput) searchInput.value = "";
       followDate = false;
       state.week = "all";
       applyFilters();
     };
-    if (new URLSearchParams(location.search).get("type") === "revy") state.type = "revy";
+
     const syncButtons = () => {
       weekButtons.forEach((btn) => {
         btn.setAttribute("aria-pressed", String((btn.dataset.filter || "all") === state.week));

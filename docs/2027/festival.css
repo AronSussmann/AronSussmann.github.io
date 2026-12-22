@@ -170,3 +170,36 @@ main:has(.ticker) { overflow-x:clip; }
   .event-list li:has(.buy-event) { display:grid; grid-template-columns:minmax(0,1fr) auto; }
   .event-list .buy-event { grid-column:1/-1; text-align:center; }
 }
+
+/* Felles toppmeny */
+.site-header {
+  --menu-height:clamp(86px,6vw,100px);
+  min-height:var(--menu-height);
+  gap:clamp(12px,1.5vw,26px);
+}
+.header-brand img { height:clamp(50px,3.8vw,64px); }
+.header-ticket-btn {
+  min-height:52px;
+  padding:12px clamp(18px,1.5vw,28px);
+  font-size:clamp(16px,1.1vw,19px);
+}
+@media(min-width:961px) {
+  .main-nav { gap:clamp(12px,calc(3vw - 18px),38px); }
+  .main-nav a {
+    display:flex;
+    align-items:center;
+    min-height:calc(var(--menu-height) - 8px);
+    padding:0;
+    font-size:clamp(14px,1.35vw,21px);
+  }
+}
+@media(max-width:960px) {
+  .site-header { --menu-height:82px; }
+  .main-nav { max-height:calc(100dvh - var(--menu-height)); font-size:19px; }
+  .header-ticket-btn { min-height:48px; padding:9px 16px; }
+}
+@media(max-width:480px) {
+  .site-header { --menu-height:76px; gap:8px; padding-inline:12px; }
+  .header-brand img { height:clamp(40px,12vw,48px); }
+  .header-ticket-btn { font-size:15px; padding-inline:12px; }
+}

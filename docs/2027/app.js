@@ -476,34 +476,6 @@
       query: "",
     };
 
-    // Detect today's festival day in Oslo time when cards expose data-date="YYYY-MM-DD".
-    try {
-      const todayOslo = new Intl.DateTimeFormat("sv-SE", {
-        timeZone: "Europe/Oslo",
-      }).format(new Date());
-      programCards.forEach((card) => {
-        const badge = card.querySelector(".day-live-badge");
-        const isToday = Boolean(card.dataset.date && card.dataset.date === todayOslo);
-        card.classList.toggle("is-today", isToday);
-        if (badge) {
-          badge.hidden = !isToday;
-          if (isToday && !badge.textContent.trim()) {
-            badge.textContent = "I dag";
-          }
-        } else if (isToday) {
-          const dateCol = card.querySelector(".day-date-col");
-          if (dateCol) {
-            const liveBadge = document.createElement("span");
-            liveBadge.className = "day-live-badge";
-            liveBadge.textContent = "I dag";
-            dateCol.prepend(liveBadge);
-          }
-        }
-      });
-    } catch {
-      // Ignore environments lacking Intl timeZone support.
-    }
-
     const cardMeta = programCards.map((card) => {
       const eventsCol = card.querySelector(".day-events-col");
       const subtitle = card.querySelector(".day-subtitle");
@@ -546,6 +518,14 @@
       bars.replaceChildren(details);
       meta.rows = Array.from(card.querySelectorAll(".event-list li"));
     }
+    const osloDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo" });
+    function defaultDay(today, hash) {
+      return programCards.find(card => "#" + card.id === hash)
+        || programCards.find(card => card.dataset.date >= today)
+        || programCards[programCards.length - 1];
+    }
+    let today = osloDate.format(new Date());
+    let followDate = !location.hash;
     const dateNav = document.querySelector(".poster-dates");
     const allDays = document.querySelector("#all-days");
     if (dateNav) {
@@ -571,10 +551,11 @@
         }
       }
       allDays.onclick = () => { dates.value = ""; dates.onchange(); };
-      const requested = programCards.find(c => "#"+c.id === location.hash);
-      if (requested || !location.search) dates.value = (requested || programCards.find(c=>c.classList.contains("is-today")) || programCards[0]).id;
+      dates.value = defaultDay(today, location.hash).id;
+      markToday();
     }
     dates.onchange = () => {
+      followDate = false;
       state.week = "all";
       applyFilters();
     };
@@ -656,6 +637,7 @@
 
     weekButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
+        followDate = false;
         dates.value = "";
         state.week = btn.dataset.filter || "all";
         applyFilters();
@@ -665,6 +647,7 @@
     typeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextType = btn.dataset.typeFilter || "all";
+        followDate = false;
         dates.value = "";
         state.type = state.type === nextType && nextType !== "all" ? "all" : nextType;
         applyFilters();
@@ -703,6 +686,7 @@
 
     if (searchInput) {
       const onSearch = () => {
+        followDate = false;
         dates.value = "";
         state.query = searchInput.value.trim().toLowerCase().replace(/\s+/g, " ");
         applyFilters();
@@ -716,6 +700,7 @@
         state.week = "all";
         state.type = "all";
         state.bar = "all";
+        followDate = false;
         dates.value = "";
         state.query = "";
         if (searchInput) searchInput.value = "";
@@ -723,6 +708,28 @@
       });
     });
 
+    function checkDate() {
+      const next = osloDate.format(new Date());
+      if (next === today) return;
+      today = next;
+      markToday();
+      if (followDate && dateNav) {
+        dates.value = defaultDay(today, location.hash).id;
+        applyFilters();
+      }
+    }
+    function markToday() {
+      programCards.forEach((card,i) => {
+        const current = card.dataset.date === today;
+        card.classList.toggle("is-today", current);
+        const badge = card.querySelector(".day-live-badge");
+        if (badge) badge.hidden = !current;
+        dateNav?.children[i]?.setAttribute("aria-current", current ? "date" : "false");
+      });
+    }
+    window.setInterval(checkDate, 30000);
+    document.addEventListener("visibilitychange", checkDate);
+    window.addEventListener("pageshow", checkDate);
     applyFilters();
   }
 

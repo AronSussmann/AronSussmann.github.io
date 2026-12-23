@@ -72,3 +72,8 @@ dialog.fun-dialog button:focus-visible { outline:2px solid white; outline-offset
 }
 .group-photo img.team { height:auto; max-height:78vh; object-fit:contain; background:#171714 }
 .fun-dialog:not([open]) { display:none }
+
+@media(max-width:760px){
+ .group-photo:has(.team) div { flex-direction:column; align-items:flex-start }
+ .group-photo:has(.team) p { margin:0 }
+}

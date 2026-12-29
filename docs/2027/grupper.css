@@ -91,7 +91,11 @@ dialog.fun-dialog button:focus-visible { outline:2px solid white; outline-offset
   color:#24170e;
   padding:.35rem clamp(.6rem,1.4vw,1rem) 1rem;
   border-radius:0 0 12px 12px;
-  font-size:clamp(.8rem,1.2vw,.95rem);
+  font-size:.875rem;
+  min-width:0;
+  min-height:44px;
+  box-sizing:border-box;
+  container-type:inline-size;
   line-height:1.4;
   text-decoration:underline;
 }
@@ -103,9 +107,9 @@ dialog.fun-dialog button:focus-visible { outline:2px solid white; outline-offset
   object-fit:cover;
   object-position:center 12.5%;
 }
-.board-member .leader-email { min-width:0; min-height:44px; box-sizing:border-box }
-.board-member .address { display:none }
-@media (min-width: 1230px) {
-  .board-member .compact { display:none }
-  .board-member .address { display:inline; font-size:.875rem }
+@container (max-width: 14.5rem) {
+  .board-member .leader-email span { display:block; text-decoration:underline }
+}
+@media (max-width: 359px) {
+  .uka-board .uka-people { grid-template-columns:1fr }
 }

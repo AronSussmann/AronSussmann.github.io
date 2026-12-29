@@ -26,7 +26,7 @@
   align-items:center;
   justify-content:space-between;
   gap:.25rem;
-  padding-bottom:var(--inset);
+  padding-bottom:.3rem;
   font-size:clamp(.8rem,1.4vw,1rem);
 }
 .uka-person span::after { content:"→"; font-size:1.25em; line-height:1; font-weight:bold }
@@ -76,4 +76,37 @@ dialog.fun-dialog button:focus-visible { outline:2px solid white; outline-offset
 @media(max-width:760px){
  .group-photo:has(.team) div { flex-direction:column; align-items:flex-start }
  .group-photo:has(.team) p { margin:0 }
+}
+
+.board-member {
+  display:grid;
+  grid-template-rows:1fr auto;
+  min-width:0;
+}
+.board-member .uka-person { border-radius:12px 12px 0 0 }
+.leader-email { overflow-wrap:anywhere; text-underline-offset:3px }
+.board-member .leader-email {
+  display:block;
+  background:var(--yellow);
+  color:#24170e;
+  padding:.35rem clamp(.6rem,1.4vw,1rem) 1rem;
+  border-radius:0 0 12px 12px;
+  font-size:clamp(.8rem,1.2vw,.95rem);
+  line-height:1.4;
+  text-decoration:underline;
+}
+.board-member .leader-email:hover { text-decoration-thickness:2px }
+.board-member .leader-email:focus-visible { outline:3px solid #24170e; outline-offset:-5px }
+.group-photo img.team.press-photo {
+  aspect-ratio: 11 / 5;
+  max-height:none;
+  object-fit:cover;
+  object-position:center 12.5%;
+}
+@supports (grid-template-rows:subgrid) {
+  .board-member {
+    grid-row:span 2;
+    grid-template-rows:subgrid;
+    row-gap:0;
+  }
 }

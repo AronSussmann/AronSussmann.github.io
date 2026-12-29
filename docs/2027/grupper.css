@@ -79,11 +79,11 @@ dialog.fun-dialog button:focus-visible { outline:2px solid white; outline-offset
 }
 
 .board-member {
-  display:grid;
-  grid-template-rows:1fr auto;
+  display:flex;
+  flex-direction:column;
   min-width:0;
 }
-.board-member .uka-person { border-radius:12px 12px 0 0 }
+.board-member .uka-person { flex:1 0 auto; border-radius:12px 12px 0 0 }
 .leader-email { overflow-wrap:anywhere; text-underline-offset:3px }
 .board-member .leader-email {
   display:block;
@@ -103,10 +103,9 @@ dialog.fun-dialog button:focus-visible { outline:2px solid white; outline-offset
   object-fit:cover;
   object-position:center 12.5%;
 }
-@supports (grid-template-rows:subgrid) {
-  .board-member {
-    grid-row:span 2;
-    grid-template-rows:subgrid;
-    row-gap:0;
-  }
+.board-member .leader-email { min-width:0; min-height:44px; box-sizing:border-box }
+.board-member .address { display:none }
+@media (min-width: 1230px) {
+  .board-member .compact { display:none }
+  .board-member .address { display:inline; font-size:.875rem }
 }
